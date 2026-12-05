@@ -16,13 +16,16 @@
 </head>
 <body>
 <!-- Hülle für das Adventsrätsel: bettet die Apps-Script-Web-App ein, damit die Größe auch bei Chrome-Seitenzoom stimmt. -->
-<iframe id="app" title="Adventsrätselkalender 2026" allow="fullscreen; clipboard-read; clipboard-write; autoplay; screen-wake-lock; web-share" allowfullscreen></iframe>
-<noscript><a href="https://script.google.com/macros/s/AKfycbx8ahJfPwSZ8fKQ8ti36kLvX9CHEw8xTiW-q6e092sU/dev">Zum Adventsrätselkalender</a></noscript>
+<iframe id="app" title="Test – Adventsrätselkalender 2026" allow="fullscreen; clipboard-read; clipboard-write; autoplay; screen-wake-lock; web-share" allowfullscreen></iframe>
+<noscript><p style="margin:40px 20px;font:18px sans-serif">Bitte JavaScript einschalten.</p></noscript>
 <script>
   (function () {
-    var ziel = 'https://script.google.com/macros/s/AKfycbx8ahJfPwSZ8fKQ8ti36kLvX9CHEw8xTiW-q6e092sU/dev';
-    var such = location.search.replace(/^\?/, '');
-    document.getElementById('app').src = ziel + '?huelle=1' + (such ? '&' + such : '') + location.hash;
+    // Testansicht: Kennung der Test-Bereitstellung kommt aus dem Link (…/dev/?id=…), steht also nicht öffentlich im Repo
+    var par = new URLSearchParams(location.search);
+    var id = (par.get('id') || '').replace(/[^A-Za-z0-9_\-]/g, '');
+    if (!id) { document.body.innerHTML = '<p style="margin:40px 20px;font:18px sans-serif">Testlink unvollständig – bitte den kompletten Link verwenden.</p>'; return; }
+    par.delete('id'); par.set('huelle', 'dev'); par.set('tid', id);
+    document.getElementById('app').src = 'https://script.google.com/macros/s/' + id + '/exec?' + par.toString() + location.hash;
   })();
 </script>
 </body>
